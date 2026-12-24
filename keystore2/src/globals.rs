@@ -277,7 +277,8 @@ fn connect_keymint(
     // If the KeyMint device is back-level, use a wrapper that intercepts and
     // emulates things that are not supported by the hardware.
     let keymint = match hal_version {
-        Some(400) | Some(300) | Some(200) => {
+        // The KeyMint of a newer ROM (V5, Android 17) only adds features to V4.
+        Some(500) | Some(400) | Some(300) | Some(200) => {
             // KeyMint v2+: use as-is (we don't have any software emulation of v3 or v4-specific KeyMint features).
             log::info!(
                 "KeyMint device is current version ({:?}) for security level: {:?}",
